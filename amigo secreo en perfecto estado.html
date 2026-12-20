@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<!--
+    AMIGO SECRETO DE LOS PIOJIS · NAVIDAD 2026
+    Archivo único para GitHub Pages. HTML + CSS + JavaScript.
+    El 21 de diciembre solo cambia el texto «Pista muy pronto».
+    Los resultados son fijos; no edites los datos cifrados.
+-->
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#102d24" name="theme-color"/>
+  <title>
+   Navidad de los Piojis · Amigo secreto $1
+  </title>
+  <style>
+   
+        :root {
+            color-scheme:light;
+            --green:#123a2b;
+            --deep:#08251e;
+            --red:#a82e3a;
+            --gold:#e9c77b;
+            --cream:#fff8e9;
+            --ink:#21382d;
+        }
+
+        * {
+            box-sizing:border-box;
+        }
+
+        body {
+            margin:0;
+            background:radial-gradient(ellipse at 50% 0,#285e43 0,#102e25 45%,#081d18 100%);
+            color:var(--cream);
+            font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+            min-height:100vh;
+            line-height:1.55;
+        }
+
+        button,input,select {
+            font:inherit;
+        }
+
+        button {
+            cursor:pointer;
+        }
+
+        button:disabled {
+            opacity:.5;
+            cursor:not-allowed;
+        }
+
+        button:focus-visible,input:focus-visible,select:focus-visible {
+            outline:3px solid #dcb15b;
+            outline-offset:3px;
+        }
+
+        .snow {
+            position:fixed;
+            inset:0;
+            pointer-events:none;
+            overflow:hidden;
+            z-index:0;
+        }
+
+        .snow i {
+            position:absolute;
+            top:-25px;
+            color:white;
+            animation:fall linear infinite;
+            opacity:.45;
+        }
+
+        @keyframes fall {
+            to {
+                transform:translate(40px,110vh) rotate(190deg);
+            }
+        }
+
+        .lights {
+            display:flex;
+            justify-content:space-around;
+            position:relative;
+            max-width:900px;
+            margin:auto;
+            height:37px;
+            border-top:2px solid #8f9c76;
+            padding:0 12px;
+        }
+
+        .lights i {
+            display:block;
+            width:11px;
+            height:19px;
+            background:var(--c);
+            border-radius:45% 45% 55% 55%;
+            box-shadow:0 0 15px var(--c);
+            animation:twinkle 2s infinite alternate;
+            animation-delay:var(--d);
+        }
+
+        @keyframes twinkle {
+            to {
+                opacity:.5;
+            }
+        }
+
+        main {
+            position:relative;
+            width:min(100% - 26px,650px);
+            margin:0 auto;
+            padding-bottom:35px;
+        }
+
+        .hero {
+            text-align:center;
+            padding:22px 6px 26px;
+        }
+
+        .eyebrow {
+            font-size:.7rem;
+            text-transform:uppercase;
+            letter-spacing:.24em;
+            color:var(--gold);
+            font-weight:800;
+        }
+
+        .tree {
+            font-size:76px;
+            line-height:1.2;
+            filter:drop-shadow(0 8px 15px #0006);
+        }
+
+        h1,h2,h3,p {
+            margin:0;
+        }
+
+        h1 {
+            font-family:Georgia,serif;
+            font-size:clamp(2.65rem,10vw,4.25rem);
+            line-height:1.02;
+            letter-spacing:-.055em;
+            margin:12px 0;
+            color:#fff6e1;
+        }
+
+        h1 em {
+            font-style:normal;
+            color:var(--gold);
+        }
+
+        .hero p {
+            font-size:.95rem;
+            color:#e4e9db;
+            margin:14px auto;
+            max-width:350px;
+        }
+
+        .tag {
+            display:inline-block;
+            border:1px solid #e9c77b70;
+            border-radius:99px;
+            padding:5px 14px;
+            color:var(--gold);
+            font-size:.76rem;
+            font-weight:800;
+            letter-spacing:.09em;
+        }
+
+        .count {
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:7px;
+            max-width:365px;
+            margin:18px auto 0;
+        }
+
+        .count div {
+            background:#ffffff0b;
+            border:1px solid #ffffff26;
+            border-radius:12px;
+            padding:9px 2px;
+        }
+
+        .count b {
+            display:block;
+            font-size:1.45rem;
+            font-variant-numeric:tabular-nums;
+            line-height:1.15;
+            color:var(--gold);
+        }
+
+        .count small {
+            font-size:.65rem;
+            color:#e3e6d9;
+        }
+
+        .date {
+            font-size:.72rem;
+            color:#d4dbcb;
+            margin-top:9px;
+        }
+
+        .paper {
+            background:var(--cream);
+            color:var(--ink);
+            border-radius:22px;
+            padding:clamp(18px,5vw,32px);
+            box-shadow:0 12px 35px #0005;
+            border:1px solid #f4dba8;
+            position:relative;
+            overflow:hidden;
+            margin-bottom:15px;
+        }
+
+        .paper:before {
+            content:"";
+            display:block;
+            position:absolute;
+            top:0;
+            left:0;
+            right:0;
+            height:6px;
+            background:repeating-linear-gradient(125deg,#a82e3a 0 12px,#fff8e9 12px 24px,#1d654b 24px 36px,#fff8e9 36px 48px);
+        }
+
+        .sectionmark {
+            color:var(--red);
+            text-transform:uppercase;
+            letter-spacing:.13em;
+            font-size:.69rem;
+            font-weight:900;
+            margin-top:5px;
+        }
+
+        h2 {
+            font-family:Georgia,serif;
+            font-size:1.85rem;
+            line-height:1.15;
+            margin:7px 0 12px;
+        }
+
+        .intro {
+            font-size:.91rem;
+        }
+
+        .rules {
+            list-style:none;
+            padding:0;
+            margin:16px 0;
+            display:grid;
+            gap:12px;
+        }
+
+        .rules li {
+            display:grid;
+            grid-template-columns:35px 1fr;
+            gap:10px;
+            align-items:start;
+            font-size:.89rem;
+        }
+
+        .rules li span {
+            background:#efe5cf;
+            border-radius:11px;
+            display:grid;
+            place-items:center;
+            width:35px;
+            height:35px;
+            font-size:1.15rem;
+        }
+
+        .rules b {
+            display:block;
+            color:#8d2631;
+            margin-bottom:2px;
+        }
+
+        .notice {
+            background:#e6eee0;
+            border:1px solid #ccd9c7;
+            padding:13px;
+            border-radius:13px;
+            font-size:.86rem;
+            margin-top:12px;
+        }
+
+        .notice strong {
+            color:#204f39;
+        }
+
+        .check {
+            display:flex;
+            gap:12px;
+            align-items:center;
+            padding:14px 13px;
+            border:1px solid #c7d2c0;
+            background:#f4f3e7;
+            border-radius:13px;
+            font-size:.91rem;
+            font-weight:750;
+            margin-top:18px;
+            cursor:pointer;
+        }
+
+        .check input {
+            width:23px;
+            height:23px;
+            accent-color:#246047;
+            flex:none;
+        }
+
+        .access {
+            text-align:center;
+        }
+
+        .lock {
+            font-size:42px;
+            line-height:1.25;
+        }
+
+        .access p {
+            font-size:.9rem;
+            margin:8px 0;
+            color:#415448;
+        }
+
+        .field {
+            text-align:left;
+            margin-top:16px;
+        }
+
+        .field label {
+            font-size:.82rem;
+            font-weight:800;
+            display:block;
+            margin-bottom:6px;
+        }
+
+        .field input,.field select {
+            width:100%;
+            border:1px solid #a5b5a3;
+            background:#fffdf5;
+            border-radius:11px;
+            padding:13px;
+            color:#18392c;
+            font-size:16px;
+            min-height:48px;
+        }
+
+        .primary {
+            width:100%;
+            border:0;
+            background:linear-gradient(135deg,#a82e3a,#85212b);
+            color:white;
+            padding:14px;
+            border-radius:12px;
+            font-weight:850;
+            margin-top:12px;
+            box-shadow:0 5px 0 #671e27;
+            min-height:49px;
+        }
+
+        .secondary {
+            background:transparent;
+            border:1px solid #9eab97;
+            border-radius:10px;
+            padding:10px 13px;
+            color:var(--green);
+            font-weight:700;
+            margin-top:12px;
+        }
+
+        .error {
+            color:#9b2934!important;
+            font-weight:700;
+            min-height:1.2em;
+        }
+
+        .result {
+            background:#fff7e6;
+            border:1px solid #d8b66f;
+            border-radius:15px;
+            margin:12px 0;
+            padding:17px 10px;
+            text-align:center;
+            animation:reveal .5s both;
+        }
+
+        .result .giver {
+            font-size:.82rem;
+            color:#50614d;
+            font-weight:750;
+        }
+
+        .result .gift {
+            font-size:37px;
+        }
+
+        .result h3 {
+            font-family:Georgia,serif;
+            font-size:clamp(1.45rem,6vw,2rem);
+            color:#a12b35;
+            line-height:1.2;
+        }
+
+        .result p {
+            margin:4px 0;
+        }
+
+        .hidden,[hidden] {
+            display:none!important;
+        }
+
+        .foot {
+            text-align:center;
+            font-size:.75rem;
+            color:#c5d0c1;
+            padding:12px;
+        }
+
+        .demo {
+            background:#f4dba8;
+            color:#533713;
+            border-radius:10px;
+            padding:10px;
+            font-size:.8rem;
+            margin:12px 0;
+        }
+
+        .confetti {
+            font-size:1.4rem;
+            letter-spacing:.25em;
+            color:#d9b875;
+        }
+
+        @keyframes reveal {
+            from {
+                opacity:0;
+                transform:translateY(12px) scale(.97);
+            }
+            to {
+                opacity:1;
+                transform:none;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,*:before {
+                animation:none!important;
+                scroll-behavior:auto!important;
+            }
+            .snow {
+                display:none;
+            }
+        }
+
+        @media(min-width:700px) {
+            .hero {
+                padding-top:36px;
+            }
+            .paper {
+                margin-bottom:20px;
+            }
+        }
+
+
+        .access {
+            scroll-margin-top:12px;
+        }
+   
+  </style>
+ </head>
+ <body>
+  <!-- ===== DECORACIÓN NAVIDEÑA ===== -->
+  <div aria-hidden="true" class="snow" id="snow">
+  </div>
+  <div aria-hidden="true" class="lights" id="lights">
+  </div>
+  <main>
+   <!-- ===== PORTADA Y CUENTA REGRESIVA ===== -->
+   <header class="hero">
+    <div class="eyebrow">
+     Navidad 2026 · Edición familiar
+    </div>
+    <div aria-hidden="true" class="tree">
+     🎄
+    </div>
+    <h1>
+     Amigo secreto
+     <br/>
+     <em>
+      de los Piojis
+     </em>
+    </h1>
+    <p>
+     Un dólar, una sorpresa y muchísima Navidad. Porque lo bonito es el detalle y compartir en familia.
+    </p>
+    <div class="tag">
+     ✦ EDICIÓN $1 · 16 PIOJIS ✦
+    </div>
+    <div class="count" id="count">
+     <div>
+      <b id="days">
+       —
+      </b>
+      <small>
+       DÍAS
+      </small>
+     </div>
+     <div>
+      <b id="hours">
+       —
+      </b>
+      <small>
+       HORAS
+      </small>
+     </div>
+     <div>
+      <b id="minutes">
+       —
+      </b>
+      <small>
+       MINUTOS
+      </small>
+     </div>
+     <div>
+      <b id="seconds">
+       —
+      </b>
+      <small>
+       SEGUNDOS
+      </small>
+     </div>
+    </div>
+    <div class="date" id="dateNote">
+     21 de diciembre · 00:00 · Ecuador
+    </div>
+   </header>
+   <!-- ===== INSTRUCCIONES Y ACEPTACIÓN ===== -->
+   <section class="paper">
+    <div class="sectionmark">
+     ✦ Antes de abrir tu regalo
+    </div>
+    <h2>
+     Instrucciones
+    </h2>
+    <p class="intro">
+     Las reglas básicas y estrictas de este amigo secreto de $1 son las siguientes:
+    </p>
+    <ul class="rules">
+     <li>
+      <span>
+       🤫
+      </span>
+      <div>
+       <b>
+        Guardar el secreto
+       </b>
+       No le digas a nadie quién te tocó. ¡Esa es la esencia del amigo secreto!
+      </div>
+     </li>
+     <li>
+      <span>
+       💵
+      </span>
+      <div>
+       <b>
+        Presupuesto de $1 a $1,50
+       </b>
+       Lo ideal es gastar $1. Se entiende que haya cosas de $1,10 o un poquito más, pero nunca superar $1,50 ni gastar menos de $1.
+      </div>
+     </li>
+     <li>
+      <span>
+       🛍️
+      </span>
+      <div>
+       <b>
+        Un detalle de $1, a conciencia
+       </b>
+       Elige algo cuyo valor sea acorde al presupuesto para que todos participemos en igualdad de condiciones.
+      </div>
+     </li>
+     <li>
+      <span>
+       🎁
+      </span>
+      <div>
+       <b>
+        Entrega con funda obligatoria
+       </b>
+       El regalo debe entregarse en una funda de regalo o, en su defecto, una funda de tienda que no permita ver su interior. ¡Que se disfrute la sorpresa de descubrir qué hay adentro!
+      </div>
+     </li>
+     <li>
+      <span>
+       🍫
+      </span>
+      <div>
+       <b>
+        Que dure hasta la entrega
+       </b>
+       Para los tilines que recogerán su regalo unos días después, evita productos que se dañen de un día para otro. Si el intercambio es pronto, no habría problema.
+      </div>
+     </li>
+    </ul>
+    <div class="notice">
+     <strong>
+      🤫 Un mensaje para los Piojis:
+     </strong>
+     Se sugiere discreción entre tilines. A los padres, por favor, no revelar a sus bendiciones quién les tocó, para evitar que se divulgue entre la familia y no se pierda lo que en esencia es un amigo secreto, jeje.
+    </div>
+    <div class="notice">
+     <strong>
+      🔐 Accesos del 21 de diciembre:
+     </strong>
+     Piojis Nane, Piojis Paul y Piojis Angy tendrán un código familiar para consultar también el amigo secreto de sus tilines pequeños. Los demás tendrán códigos individuales. Confiamos en que mantengan el secreto.
+    </div>
+    <label class="check">
+     <input id="agree" type="checkbox"/>
+     He leído y acepto las reglas del amigo secreto.
+    </label>
+   </section>
+   <!-- ===== ACCESO INDIVIDUAL Y FAMILIAR ===== -->
+   <section class="paper access" hidden="" id="access">
+    <div class="lock" id="lockIcon">
+     🔐
+    </div>
+    <div class="sectionmark">
+     ✦ Tu misión navideña
+    </div>
+    <h2 id="accessTitle">
+     Descubre tu amigo secreto
+    </h2>
+    <form id="form">
+     <div class="field">
+      <label for="code" id="codeLabel">
+       Pista muy pronto
+      </label>
+      <!--
+              21 DE DICIEMBRE: cambia únicamente el texto de arriba por:
+              Introduzca su número de cédula
+              -->
+      <input autocapitalize="none" autocomplete="off" id="code" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="••••••••••" required="" spellcheck="false" type="password"/>
+     </div>
+     <p aria-live="polite" class="error" id="error" role="status">
+     </p>
+    </form>
+    <div aria-live="polite" hidden="" id="results">
+    </div>
+    <button class="secondary" hidden="" id="close">
+     🔒 Ocultar y salir
+    </button>
+   </section>
+   <!-- ===== PIE DE PÁGINA ===== -->
+   <footer class="foot">
+    <div class="confetti">
+     ✦ ❄ ✦
+    </div>
+    Hecho con cariño para todos los Piojis.
+    <br/>
+    ¡Feliz Navidad! ❤️
+   </footer>
+  </main>
+  <!-- ===== DATOS CIFRADOS: NO EDITAR MANUALMENTE ===== -->
+  <script id="config" type="application/json">
+{
+    "salt": "pOo9H3tBwYyH/sikIGfgtQ==",
+    "iterations": 600000,
+    "release": "2026-12-21T00:00:00-05:00",
+    "records": [
+        {
+            "id": "Po+EACWXn4HMmtO0pl1vZPf2BazOnl/+Zp3pljLSUHA=",
+            "iv": "ktNkMl0XD0S14Blx",
+            "data": "k6mpOfzRfabcpECuo1oh0+btbn+QX7ivBkUoyXuF/L3e14tn5AaEjvgT+/tRsPQFgq8AH1zBMuenJ8bUhA=="
+        },
+        {
+            "id": "yemOjx0izAoX8hwseC04rhvdrcO4Mbfldhg1QoYz9Ko=",
+            "iv": "qAwVdJB8/8hMhRZb",
+            "data": "2tj0iKGCsARq1s/erqEnOPLqrKrA+B5WHkKvrqPUVwZinosdKcHjwKqYNKLTadA="
+        },
+        {
+            "id": "YtJo9gVn8b01nZuQrVcYEKJN3U3+SzZc8jV0LPlLNzY=",
+            "iv": "yyNkW1vpGx5RtFj+",
+            "data": "LoqFVRV4InyFIG8dOR2ZN5NEtkUiRnm+240oSAW6cFjb1bcBf4i7E+xiEjrE401gRm6hHmPiIBN1c0yAqgy+49LfFkYUK/kMRheAAeG+sEI="
+        },
+        {
+            "id": "d/Oh5oarKkk65GPThjXRPPx0+rtwEGPx2a3sYlOAY0g=",
+            "iv": "F8Bps/o9hoycHRwk",
+            "data": "fBUgC8LXOjofdKrWoBXHoeSpKg7ZNFD/DOorFFbzy+BVxymHaEwDsji/hpWbqsY="
+        },
+        {
+            "id": "wzJ4aoi4JcCTXELFfqi5EZiiWMFD9D23t1uf3LUVUj4=",
+            "iv": "t9zjdNABcieUbguR",
+            "data": "NlFEXkDFpo2qic1OA6rDHesu4H0c7kDK92iHqAkgPG5jydE0Vg09j0ACr3KTAWm1M6A="
+        },
+        {
+            "id": "4+f5U0FdmmiEgO7dKl2A3dTNcTTHV5s7o0MOo3ta4Is=",
+            "iv": "0rQlyK6HQHcfTYm1",
+            "data": "wueUHAWNb4P5mlttqcxe/HmHN0oZO5BUYWeXftruaQt3rGOynzA25uMFFJhp1iz2"
+        },
+        {
+            "id": "RYEP5y4yE78x7xMQ3t3fqT9haN2lkSfZSRIwV4KAYLI=",
+            "iv": "fRqz5HMaoAZ+I9b3",
+            "data": "v/9I2BkiwHtJhGiaf30aiTraoc/vIsa0x/BFEtTDYzUjHpc/z5YMWbFT6KPiCQ=="
+        },
+        {
+            "id": "RrQoahQqnL3rcnzLKXgqYfLgxt/2h6nCjR173KQ66AA=",
+            "iv": "8lKoiXwpVKtVMYJP",
+            "data": "50mAN8eDTTqxWkLSTM8K7YEg4WNhheAb5IRrkyzD0AWYg8CcD8xg+Xz6ic08gXAtNc7qcmdWmjn7iXwrUATaQDNyPdV74NgNUM9Ly8Z2VA=="
+        },
+        {
+            "id": "JgFPi0+FABVjChalTZrCL5fb0KBXpjcJEFJdVHiYBSs=",
+            "iv": "plCPSgDU0eZ4WRXT",
+            "data": "rNkILTZDurxej+FUYM83QAMiqlJjWiOciKisASH2ibpHW0AmEItMPuUOZpvaqbZH5Q=="
+        },
+        {
+            "id": "NicH3tc96914MX0iv3fOhf9R9IR+6WAES3VbV439x1k=",
+            "iv": "VkrwO2cNLU2Qu0eJ",
+            "data": "sDKI2kxJx5735/edk87Mf8cKk+e55RQf42v+Yh7AccST6MeVJugLTWAbQnSOenOLG4KuEiEuwHOEUWYwDXpJ/dYB3US9y1OM3DVEmTO/dJ4VXnmOU3e6E3okKNNrP3KV1pu2sH9xh9iBmwkCtbg/dJzGadNlj9ZWciOkJ/PfBpzB4/C0AHdkhWppGqO6oH3Z5uak7+bcz8Nv79Q="
+        },
+        {
+            "id": "XytEhhs00bto5hxI6S+VMqAovc9m4HECerHwOyryRwE=",
+            "iv": "sn9PXCuvhhjjTR1T",
+            "data": "4UPbIXOjqtTEERYfvbKbmcfZOqKFfBip4eY8uSI4rEqTgwsGo0zeqPG811HPdrw="
+        }
+    ]
+}
+  </script>
+  <!-- ===== LÓGICA DE LA PÁGINA ===== -->
+  <script>
+   
+    // =============================================================
+    // 1. CONFIGURACIÓN GENERAL Y UTILIDADES
+    // =============================================================
+
+    const $ = id => document.getElementById(id);
+    const CONFIG = JSON.parse($("config").textContent);
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
+
+    let epoch = 0;
+
+    function bytes(value) {
+        return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    }
+
+    function b64(value) {
+        return btoa(String.fromCharCode(...new Uint8Array(value)));
+    }
+
+    // Las cédulas no se guardan en texto plano. Se derivan dos claves:
+    // una identifica el acceso y la otra descifra su resultado.
+    async function derive(code, salt, length) {
+        const key = await crypto.subtle.importKey(
+            "raw", enc.encode(code), "PBKDF2", false, ["deriveBits"]
+        );
+        const bits = await crypto.subtle.deriveBits({
+            name: "PBKDF2",
+            hash: "SHA-256",
+            salt: bytes(salt),
+            iterations: CONFIG.iterations
+        }, key, length);
+        return new Uint8Array(bits);
+    }
+
+    async function aes(raw) {
+        return crypto.subtle.importKey(
+            "raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]
+        );
+    }
+
+    // =============================================================
+    // 2. LUCES, NIEVE Y CUENTA REGRESIVA
+    // =============================================================
+
+    const colors = ["#f2cd74", "#e35a59", "#8ed79a", "#f5e6bd"];
+
+    for (let i = 0; i < 22; i++) {
+        const light = document.createElement("i");
+        light.style.setProperty("--c", colors[i % colors.length]);
+        light.style.setProperty("--d", `${i % 5 * 0.35}s`);
+        $("lights").append(light);
+    }
+
+    for (let i = 0; i < 34; i++) {
+        const flake = document.createElement("i");
+        flake.textContent = i % 3 ? "❄" : "·";
+        flake.style.left = `${i * 37 % 101}%`;
+        flake.style.fontSize = `${9 + i % 13}px`;
+        flake.style.animationDuration = `${8 + i % 10}s`;
+        flake.style.animationDelay = `-${i % 14}s`;
+        $("snow").append(flake);
+    }
+
+    function tick() {
+        const delta = Math.max(0, Date.parse(CONFIG.release) - Date.now());
+        const units = {
+            days: Math.floor(delta / 86400000),
+            hours: Math.floor(delta / 3600000) % 24,
+            minutes: Math.floor(delta / 60000) % 60,
+            seconds: Math.floor(delta / 1000) % 60
+        };
+        for (const [id, value] of Object.entries(units)) {
+            $(id).textContent = String(value).padStart(2, "0");
+        }
+        $("dateNote").textContent = delta === 0
+            ? "¡Llegó el día de la sorpresa!"
+            : "21 de diciembre · 00:00 · Ecuador";
+    }
+
+    // =============================================================
+    // 3. ACEPTACIÓN DE REGLAS Y PRIVACIDAD DEL RESULTADO
+    // =============================================================
+
+    function clearResult() {
+        epoch++;
+        $("results").replaceChildren();
+        $("results").hidden = true;
+        $("close").hidden = true;
+        $("error").textContent = "";
+        $("code").value = "";
+        $("form").hidden = false;
+    }
+
+    $("agree").addEventListener("change", () => {
+        clearResult();
+        $("access").hidden = !$("agree").checked;
+        if ($("agree").checked) {
+            $("access").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    });
+
+    $("close").addEventListener("click", () => {
+        clearResult();
+        $("code").focus();
+    });
+
+    window.addEventListener("pagehide", clearResult);
+
+    // =============================================================
+    // 4. REVELACIÓN DEL AMIGO SECRETO
+    // =============================================================
+
+    function show(rows) {
+        $("results").replaceChildren();
+        for (const [giverName, receiverName] of rows) {
+            const card = document.createElement("div");
+            card.className = "result";
+
+            const gift = document.createElement("div");
+            gift.className = "gift";
+            gift.textContent = "🎁";
+
+            const giver = document.createElement("p");
+            giver.className = "giver";
+            giver.textContent = giverName + ",";
+
+            const message = document.createElement("p");
+            message.textContent = "tu amigo secreto es…";
+
+            const receiver = document.createElement("h3");
+            receiver.textContent = receiverName;
+
+            card.append(gift, giver, message, receiver);
+            $("results").append(card);
+        }
+
+        const reminder = document.createElement("p");
+        reminder.textContent = "🤫 Recuerda: ¡es un secreto!";
+        $("results").append(reminder);
+        $("results").hidden = false;
+        $("form").hidden = true;
+        $("close").hidden = false;
+        $("code").value = "";
+        $("results").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    // La consulta se ejecuta automáticamente al escribir diez dígitos.
+    // No hay botón, selector de nombres ni permisos especiales.
+    async function consultarCodigo() {
+        if (!$('agree').checked) return;
+
+        const ticket = ++epoch;
+        const code = $('code').value;
+        $('error').textContent = '';
+
+        if (!/^\d{10}$/.test(code)) return;
+
+        $('error').textContent = 'Buscando tu sorpresa…';
+
+        try {
+            const raw = await derive(code, CONFIG.salt, 512);
+            const id = b64(raw.slice(0, 32));
+            const record = CONFIG.records.find(item => item.id === id);
+
+            if (!record) throw new Error('Acceso incorrecto');
+
+            const data = await crypto.subtle.decrypt({
+                name: 'AES-GCM',
+                iv: bytes(record.iv)
+            }, await aes(raw.slice(32)), bytes(record.data));
+
+            // Si el usuario cambia el código mientras se procesa,
+            // el resultado anterior se descarta.
+            if (ticket === epoch && $('agree').checked) {
+                $('error').textContent = '';
+                $('code').blur();
+                show(JSON.parse(dec.decode(data)));
+            }
+        } catch (error) {
+            if (ticket === epoch) {
+                $('error').textContent = 'Contraseña incorrecta.';
+            }
+        }
+    }
+
+    $('code').addEventListener('input', () => {
+        $('code').value = $('code').value.replace(/[^0-9]/g, '').slice(0, 10);
+        consultarCodigo();
+    });
+
+    $('form').addEventListener('submit', event => {
+        event.preventDefault();
+        consultarCodigo();
+    });
+
+    // =============================================================
+    // 5. INICIO AUTOMÁTICO
+    // =============================================================
+
+    tick();
+    setInterval(tick, 1000);
+
+  
+  </script>
+ </body>
+</html>
